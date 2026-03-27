@@ -77,11 +77,11 @@ export async function POST(request) {
     await connection.beginTransaction();
 
     // 1. Tự động phát sinh Mã Người Dùng (VD: KH + Timestamp)
-    const maNguoiDungMoi = `KH${Math.floor(Date.now() / 1000)}`;
+    const maNguoiDungMoi = `KH${Date.now().toString(36).toUpperCase()}`.substring(0, 10);
 
     // 2. Thêm vào bảng Cha (NguoiDung) với trạng thái mặc định là 1 (Hoạt động)
     await connection.query(
-      `INSERT INTO NguoiDung (MaNguoiDung, TenNguoiDung, SoDienThoai, TrangThaiHoatDong) VALUES (?, ?, ?, 1)`,
+      `INSERT INTO NguoiDung (MaNguoiDung, TenNguoiDung, SoDienThoai, MatKhau, TrangThaiHoatDong) VALUES (?, ?, ?, 123456,1)`,
       [maNguoiDungMoi, tenNguoiDung, soDienThoai]
     );
 

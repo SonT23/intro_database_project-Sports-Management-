@@ -26,7 +26,7 @@ export async function POST(request) {
     
     await connection.beginTransaction();
 
-    const maNhanVienMoi = `NV${Math.floor(Date.now() / 1000)}`;
+    const maNhanVienMoi = `NV${Date.now().toString(36).toUpperCase()}`.substring(0, 10);
 
     await connection.query(
       `INSERT INTO NguoiDung (MaNguoiDung, TenNguoiDung, SoDienThoai, TrangThaiHoatDong) VALUES (?, ?, ?, 1)`,
